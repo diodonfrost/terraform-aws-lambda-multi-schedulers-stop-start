@@ -30,5 +30,6 @@ module "scheduler" {
   instance_waiter_delay           = each.value.instance_waiter_delay
   instance_waiter_max_attempts    = each.value.instance_waiter_max_attempts
   dry_run                         = each.value.dry_run
+  cloudwatch_log_retention        = each.value.cloudwatch_log_retention
   tags                            = each.value.tags
 }

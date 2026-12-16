@@ -29,6 +29,7 @@ variable "schedulers" {
     instance_waiter_delay           = optional(number, 15)
     instance_waiter_max_attempts    = optional(number, 15)
     dry_run                         = optional(bool, false)
+    cloudwatch_log_retention        = optional(number, 14)
     tags                            = optional(map(any), null)
   }))
   default = {}
