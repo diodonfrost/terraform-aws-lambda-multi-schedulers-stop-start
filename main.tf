@@ -1,5 +1,3 @@
-data "aws_region" "current" {}
-
 module "scheduler" {
   for_each = var.schedulers
   source   = "diodonfrost/lambda-scheduler-stop-start/aws"
@@ -12,7 +10,7 @@ module "scheduler" {
   custom_iam_role_arn             = each.value.custom_iam_role_arn
   custom_scheduler_iam_role_arn   = each.value.custom_scheduler_iam_role_arn
   kms_key_arn                     = each.value.kms_key_arn
-  aws_regions                     = each.value.aws_regions == null ? [data.aws_region.current.name] : each.value.aws_regions
+  aws_regions                     = each.value.aws_regions
   runtime                         = each.value.runtime
   schedule_action                 = each.value.schedule_action
   resources_tag                   = each.value.resources_tag
