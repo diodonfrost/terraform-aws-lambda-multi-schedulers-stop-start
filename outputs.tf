@@ -8,6 +8,11 @@ output "lambda_iam_role_name" {
   value       = { for k, v in module.scheduler : k => v.lambda_iam_role_name }
 }
 
+output "scheduler_iam_role_arn" {
+  description = "The ARN of the IAM role used by EventBridge Scheduler to invoke the Lambda function for each scheduler"
+  value       = { for k, v in module.scheduler : k => v.scheduler_iam_role_arn }
+}
+
 output "scheduler_lambda_arn" {
   description = "The ARN of the Lambda function for each scheduler"
   value       = { for k, v in module.scheduler : k => v.scheduler_lambda_arn }
