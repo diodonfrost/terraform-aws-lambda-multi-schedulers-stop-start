@@ -9,7 +9,7 @@ This module is a wrapper around the [terraform-aws-lambda-scheduler-stop-start](
 ```hcl
 module "multi_schedulers" {
   source = "diodonfrost/lambda-multi-schedulers-stop-start/aws"
-  version = "4.1.0"
+  version = "0.11.0"
 
   schedulers = {
     aws-resources-stop = {
@@ -62,27 +62,23 @@ module "multi_schedulers" {
 
 ## Providers
 
-| Name | Version |
-|------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.29.0 |
+No providers.
 
 ## Modules
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_scheduler"></a> [scheduler](#module\_scheduler) | diodonfrost/lambda-scheduler-stop-start/aws | 4.4.0 |
+| <a name="module_scheduler"></a> [scheduler](#module\_scheduler) | diodonfrost/lambda-scheduler-stop-start/aws | 4.6.0 |
 
 ## Resources
 
-| Name | Type |
-|------|------|
-| [aws_region.current](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/region) | data source |
+No resources.
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_schedulers"></a> [schedulers](#input\_schedulers) | A map of scheduler configurations | <pre>map(object({<br/>    name                         = string<br/>    schedule_expression          = optional(string, "cron(0 22 ? * MON-FRI *)")<br/>    schedule_expression_timezone = optional(string, "UTC")<br/>    scheduler_excluded_dates     = optional(list(string), [])<br/>    custom_iam_role_arn          = optional(string, null)<br/>    kms_key_arn                  = optional(string, null)<br/>    aws_regions                  = optional(list(string), null)<br/>    runtime                      = optional(string, "python3.13")<br/>    schedule_action              = optional(string, "stop")<br/>    resources_tag                = optional(map(string), null)<br/>    scheduler_tag = optional(map(string), {<br/>      "key"   = "tostop"<br/>      "value" = "true"<br/>    })<br/>    autoscaling_schedule            = optional(bool, false)<br/>    autoscaling_terminate_instances = optional(bool, false)<br/>    ec2_schedule                    = optional(bool, false)<br/>    documentdb_schedule             = optional(bool, false)<br/>    ecs_schedule                    = optional(bool, false)<br/>    rds_schedule                    = optional(bool, false)<br/>    redshift_schedule               = optional(bool, false)<br/>    cloudwatch_alarm_schedule       = optional(bool, false)<br/>    transfer_schedule               = optional(bool, false)<br/>    apprunner_schedule              = optional(bool, false)<br/>    tags                            = optional(map(any), null)<br/>  }))</pre> | `{}` | no |
+| <a name="input_schedulers"></a> [schedulers](#input\_schedulers) | A map of scheduler configurations | <pre>map(object({<br/>    name                          = string<br/>    schedule_expression           = optional(string, "cron(0 22 ? * MON-FRI *)")<br/>    schedule_expression_timezone  = optional(string, "UTC")<br/>    scheduler_excluded_dates      = optional(list(string), [])<br/>    custom_iam_role_arn           = optional(string, null)<br/>    custom_scheduler_iam_role_arn = optional(string, null)<br/>    kms_key_arn                   = optional(string, null)<br/>    aws_regions                   = optional(list(string), null)<br/>    runtime                       = optional(string, "python3.13")<br/>    schedule_action               = optional(string, "stop")<br/>    resources_tag                 = optional(map(string), null)<br/>    scheduler_tag = optional(map(string), {<br/>      "key"   = "tostop"<br/>      "value" = "true"<br/>    })<br/>    autoscaling_schedule            = optional(bool, false)<br/>    autoscaling_terminate_instances = optional(bool, false)<br/>    ec2_schedule                    = optional(bool, false)<br/>    documentdb_schedule             = optional(bool, false)<br/>    ecs_schedule                    = optional(bool, false)<br/>    rds_schedule                    = optional(bool, false)<br/>    redshift_schedule               = optional(bool, false)<br/>    cloudwatch_alarm_schedule       = optional(bool, false)<br/>    transfer_schedule               = optional(bool, false)<br/>    apprunner_schedule              = optional(bool, false)<br/>    instance_waiter_delay           = optional(number, 15)<br/>    instance_waiter_max_attempts    = optional(number, 15)<br/>    dry_run                         = optional(bool, false)<br/>    cloudwatch_log_retention        = optional(number, 14)<br/>    tags                            = optional(map(any), null)<br/>  }))</pre> | `{}` | no |
 
 ## Outputs
 
@@ -91,6 +87,7 @@ module "multi_schedulers" {
 | <a name="output_lambda_iam_role_arn"></a> [lambda\_iam\_role\_arn](#output\_lambda\_iam\_role\_arn) | The ARN of the IAM role used by Lambda function for each scheduler |
 | <a name="output_lambda_iam_role_name"></a> [lambda\_iam\_role\_name](#output\_lambda\_iam\_role\_name) | The name of the IAM role used by Lambda function for each scheduler |
 | <a name="output_scheduler_expression"></a> [scheduler\_expression](#output\_scheduler\_expression) | The expression of the scheduler for each scheduler |
+| <a name="output_scheduler_iam_role_arn"></a> [scheduler\_iam\_role\_arn](#output\_scheduler\_iam\_role\_arn) | The ARN of the IAM role used by EventBridge Scheduler to invoke the Lambda function for each scheduler |
 | <a name="output_scheduler_lambda_arn"></a> [scheduler\_lambda\_arn](#output\_scheduler\_lambda\_arn) | The ARN of the Lambda function for each scheduler |
 | <a name="output_scheduler_lambda_function_last_modified"></a> [scheduler\_lambda\_function\_last\_modified](#output\_scheduler\_lambda\_function\_last\_modified) | The date Lambda function was last modified for each scheduler |
 | <a name="output_scheduler_lambda_function_version"></a> [scheduler\_lambda\_function\_version](#output\_scheduler\_lambda\_function\_version) | Latest published version of your Lambda function for each scheduler |
