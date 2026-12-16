@@ -9,7 +9,7 @@ This module is a wrapper around the [terraform-aws-lambda-scheduler-stop-start](
 ```hcl
 module "multi_schedulers" {
   source = "diodonfrost/lambda-multi-schedulers-stop-start/aws"
-  version = "0.11.0"
+  version = "0.12.0"
 
   schedulers = {
     aws-resources-stop = {
